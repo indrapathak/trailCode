@@ -1,0 +1,35 @@
+name: Test-github-workflow-writing
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dev
+      - stage
+      - prod
+
+jobs:
+  demo-job:
+    runs-on: ubuntu-latest
+
+    env:
+      MONGO_URL: ${{ secrets.MONGO_URL }}
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Linting
+        run: npm run lint
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Build the project
+        run: npm run build
+
+      - name: Deploy
+        run: echo "Deploy step goes here"

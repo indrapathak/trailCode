@@ -1,0 +1,16 @@
+From Nodejs:18-alpine
+
+WORKDIR /src
+
+COPY  package.json  /src/
+
+RUN npm install
+
+COPY  prisma /src/prisma
+
+RUN  prism migrate deploy
+
+EXPOSE 4000
+
+CMD ["start","dev"]
+
